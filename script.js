@@ -1,27 +1,22 @@
-async function fetchUserData() {
-  const apiUrl = 'https://jsonplaceholder.typicode.com/users';
-  const dataContainer = document.getElementById('api-data');
+// Function to check the quiz answer
+function checkAnswer() {
+    const correctAnswer = "4"; // Correct answer
+    const selectedOption = document.querySelector('input[name="quiz"]:checked');
+    const feedback = document.getElementById('feedback');
 
-  try {
-    const response = await fetch(apiUrl);
-    const users = await response.json();
+    if (!selectedOption) {
+        feedback.textContent = "Please select an answer.";
+        return;
+    }
 
-    // Clear the loading message
-    dataContainer.innerHTML = '';
+    const userAnswer = selectedOption.value;
 
-    const userList = document.createElement('ul');
-
-    users.forEach(user => {
-      const li = document.createElement('li');
-      li.textContent = user.name;
-      userList.appendChild(li);
-    });
-
-    dataContainer.appendChild(userList);
-
-  } catch (error) {
-    dataContainer.innerHTML = 'Failed to load user data.';
-  }
+    if (userAnswer === correctAnswer) {
+        feedback.textContent = "Correct! Well done.";
+    } else {
+        feedback.textContent = "That's incorrect. Try again!";
+    }
 }
 
-document.addEventListener('DOMContentLoaded', fetchUserData);
+// Add event listener to the submit button
+document.getElementById('submit-answer').addEventListener('click', checkAnswer);
